@@ -1,64 +1,37 @@
 # Lumo Gestão — Web
 
-Painel administrativo do Lumo Gestão, desenvolvido com Next.js, React, TypeScript e Tailwind CSS.
+Management dashboard built with Next.js, React, TypeScript and Tailwind CSS.
 
-## Funcionalidades
+## Scope
 
-- Autenticação com Supabase Auth
-- Dashboard com indicadores de colaboradores, ponto, férias e documentos
-- Cadastro e gestão de colaboradores
-- Controle de ponto e jornada
-- Gestão de férias
-- Documentos com armazenamento privado e URLs assinadas
-- Recrutamento
-- Treinamentos
-- Indicadores de desempenho
-- Relatórios CSV
-- Configurações de empresa, permissões e locais de ponto
-- Notificações por usuário e empresa
-- Assistente Lumo AI integrado ao produto
+Employee records, attendance, leave, private documents, recruitment, training, performance indicators, CSV reporting, company settings, notifications and Lumo AI.
 
-## Configuração
+## Local setup
 
-Crie um arquivo `.env.local` a partir de `.env.example`:
+Copy `.env.example` to `.env.local` and configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for a test project. Never expose administrative or service-role keys.
 
 ```bash
-NEXT_PUBLIC_SUPABASE_URL=https://SEU-PROJETO.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_SUBSTITUA_AQUI
-```
-
-Nunca coloque chaves administrativas, `service_role` ou outros segredos no frontend.
-
-## Rodar localmente
-
-```bash
-npm install
+npm ci
 npm run dev
 ```
 
-A aplicação ficará disponível em `http://localhost:3000`.
+Open http://localhost:3000.
 
-## Build
+## Verification
 
 ```bash
+npm run lint
 npm run build
 npm run start
 ```
 
-## Estrutura
+## Structure
 
-```text
-app/             rotas e páginas Next.js
-components/      componentes de interface e módulos
-services/        integrações e regras de negócio no cliente
-lib/             autenticação, acesso à API e utilidades
-mocks/           dados fictícios para demonstração
-adapters/        adaptação entre modelos da aplicação
-```
+- `app/`: routes and pages
+- `components/`: interface and feature modules
+- `services/`: client-side integrations and business logic
+- `lib/`: authentication, API access and utilities
+- `mocks/`: synthetic demonstration data
+- `adapters/`: application model mapping
 
-## Segurança
-
-- Dados autenticados são protegidos por sessão e políticas de acesso no banco.
-- Documentos privados utilizam URLs temporárias assinadas.
-- Segredos administrativos permanecem no backend.
-- Variáveis públicas necessárias ao cliente são configuradas por ambiente.
+Private documents are intended to use temporary signed URLs. Verify backend access policies before using real employee data. See [architecture and verification](../docs/ARCHITECTURE.md).
